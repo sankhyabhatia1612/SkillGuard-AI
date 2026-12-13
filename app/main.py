@@ -1,38 +1,74 @@
-from fastapi import FastAPI
+import os
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+from dotenv import load_dotenv
 
+from app.models.request_models import HealthResponse
+from app.routes.presets import router as presets_router
 from app.routes.analyze import router as analyze_router
+from app.routes.fix import router as fix_router
 from app.routes.verify import router as verify_router
 
+load_dotenv()
 
 app = FastAPI(
-    title="SkillGuard AI",
-    description="AI-powered code review and skill verification backend",
+    title="SkillGuard AI API",
+    description="Autonomous guardrail platform that reviews, explains, fixes, and verifies AI-generated code.",
     version="1.0.0"
 )
 
+# CORS configuration: safe for modern browsers, supports local dev & deployed URLs
+cors_origins_env = os.getenv("CORS_ORIGINS", "")
+allowed_origins = [o.strip() for o in cors_origins_env.split(",") if o.strip()] if cors_origins_env else ["*"]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=allowed_origins,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-
-@app.get("/")
-def root():
-    return {
-        "message": "SkillGuard AI Backend is running"
-    }
-
-
-@app.get("/health")
-def health():
-    return {
-        "status": "healthy"
-    }
-
-
+# Mount modular route handlers
+app.include_router(presets_router)
 app.include_router(analyze_router)
+app.include_router(fix_router)
 app.include_router(verify_router)
+
+
+@app.get("/health", response_model=HealthResponse)
+@app.get("/api/health", response_model=HealthResponse)
+def health_check():
+    return HealthResponse(
+        status="healthy",
+        engine_mode="Guard Mode Online (Gemini 2.5 Flash)",
+        message="SkillGuard backend is healthy"
+    )
+
+
+# Serve React production build if available (e.g. all-in-one Docker/Render container)
+dist_dir = os.path.join(os.path.dirname(os.path.dirname(__file__)), "frontend", "dist")
+if os.path.exists(dist_dir):
+    assets_dir = os.path.join(dist_dir, "assets")
+    if os.path.exists(assets_dir):
+        app.mount("/assets", StaticFiles(directory=assets_dir), name="assets")
+
+    @app.get("/")
+    @app.get("/{full_path:path}")
+    async def serve_spa(full_path: str = ""):
+        # Let API endpoints pass through
+        if full_path.startswith("api/") or full_path in ["health", "docs", "openapi.json", "redoc"]:
+            raise HTTPException(status_code=404, detail="API route not found")
+        requested_file = os.path.join(dist_dir, full_path)
+        if full_path and os.path.isfile(requested_file):
+            return FileResponse(requested_file)
+        index_file = os.path.join(dist_dir, "index.html")
+        if os.path.exists(index_file):
+            return FileResponse(index_file)
+        return {"status": "healthy", "message": "SkillGuard AI API is live!"}
+else:
+    @app.get("/")
+    def read_root():
+        return {"status": "healthy", "message": "SkillGuard AI API is live!"}

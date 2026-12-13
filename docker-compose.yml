@@ -1,0 +1,14 @@
+version: "3.8"
+
+services:
+  skillguard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: skillguard-ai
+    ports:
+      - "8000:8000"
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - PORT=8000
+    restart: unless-stopped

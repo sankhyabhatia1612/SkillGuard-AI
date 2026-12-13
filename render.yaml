@@ -1,0 +1,12 @@
+services:
+  # Option 1: Full-stack all-in-one Docker web service (Single URL for both frontend & API)
+  - type: web
+    name: skillguard-ai
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: PORT
+        value: 8000

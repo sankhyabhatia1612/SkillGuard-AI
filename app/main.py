@@ -6,10 +6,12 @@ from fastapi.responses import FileResponse
 from dotenv import load_dotenv
 
 from app.models.request_models import HealthResponse
+from app.services.llm_service import is_gemini_configured
 from app.routes.presets import router as presets_router
 from app.routes.analyze import router as analyze_router
 from app.routes.fix import router as fix_router
 from app.routes.verify import router as verify_router
+from app.routes.chat import router as chat_router
 
 load_dotenv()
 
@@ -36,15 +38,18 @@ app.include_router(presets_router)
 app.include_router(analyze_router)
 app.include_router(fix_router)
 app.include_router(verify_router)
+app.include_router(chat_router)
 
 
 @app.get("/health", response_model=HealthResponse)
 @app.get("/api/health", response_model=HealthResponse)
 def health_check():
+    configured = is_gemini_configured()
     return HealthResponse(
         status="healthy",
-        engine_mode="Guard Mode Online (Gemini 2.5 Flash)",
-        message="SkillGuard backend is healthy"
+        gemini_configured=configured,
+        engine_mode="Static + Gemini 3.8 Online" if configured else "Static Rules Only (API Key Missing)",
+        message="SkillGuard AI backend is healthy" if configured else "Add GEMINI_API_KEY to .env for full AI review"
     )
 
 

@@ -1014,3 +1014,97 @@
     padding: 0 !important;
   }
 }
+
+/* =========================================================================
+   LIGHT MODE THEME OVERRIDES
+   ========================================================================= */
+[data-theme="light"] {
+  --bg-main: #f1f5f9;
+  --bg-card: #ffffff;
+  --bg-card-alt: #f8fafc;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --text-dim: #64748b;
+  --border-subtle: rgba(15, 23, 42, 0.12);
+}
+
+[data-theme="light"] body {
+  background: radial-gradient(circle at top right, #e0e7ff, #f8fafc 50%, #f1f5f9);
+  color: #0f172a;
+}
+
+[data-theme="light"] .glass-panel,
+[data-theme="light"] .metric-card,
+[data-theme="light"] .summary-card,
+[data-theme="light"] .issue-card-rich,
+[data-theme="light"] .quiz-card,
+[data-theme="light"] .insights-box,
+[data-theme="light"] .detail-block {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+}
+
+[data-theme="light"] .code-editor-box,
+[data-theme="light"] .code-textarea,
+[data-theme="light"] .quiz-textarea,
+[data-theme="light"] .context-input,
+[data-theme="light"] .preset-dropdown,
+[data-theme="light"] .mode-select {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, 0.16);
+}
+
+[data-theme="light"] .line-gutter {
+  background: #e2e8f0;
+  color: #475569;
+  border-right-color: rgba(15, 23, 42, 0.12);
+}
+
+[data-theme="light"] .btn-secondary,
+[data-theme="light"] .sample-chip,
+[data-theme="light"] .tab-btn {
+  background: #f1f5f9;
+  color: #1e293b;
+  border-color: rgba(15, 23, 42, 0.15);
+}
+
+[data-theme="light"] .btn-secondary:hover,
+[data-theme="light"] .sample-chip:hover {
+  background: #e2e8f0;
+}
+
+[data-theme="light"] .tab-btn.active {
+  background: rgba(59, 130, 246, 0.14);
+  color: #1d4ed8;
+  border-color: #3b82f6;
+}
+
+[data-theme="light"] .issue-snippet-box,
+[data-theme="light"] .diff-code-box {
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+[data-theme="light"] .report-table th {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+[data-theme="light"] .report-table td {
+  border-bottom-color: rgba(15, 23, 42, 0.1);
+}
+
+[data-theme="light"] .version-pill {
+  background: rgba(59, 130, 246, 0.14);
+  color: #1d4ed8;
+  border-color: rgba(59, 130, 246, 0.35);
+}
+
+[data-theme="light"] .status-badge {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, 0.15);
+}

@@ -1108,3 +1108,9 @@
   color: #0f172a;
   border-color: rgba(15, 23, 42, 0.15);
 }
+
+[data-theme="light"] .error-banner {
+  background: #fef2f2;
+  border-color: #ef4444;
+  color: #991b1b;
+}

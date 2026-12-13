@@ -102,6 +102,7 @@ class FixResponse(BaseModel):
     fixed_code: str
     changes_made: List[str] = Field(default_factory=list)
     why_safer: str
+    summary_of_changes: str = ""
     review_notice: str = "AI-generated suggestion: review logic carefully and run tests before deploying."
 
 class VerifyRequest(BaseModel):

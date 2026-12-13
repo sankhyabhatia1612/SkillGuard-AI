@@ -267,7 +267,8 @@ Respond strictly in JSON:
                     original_code=code,
                     fixed_code=parsed.get("fixed_code", code),
                     changes_made=parsed.get("changes_made", []),
-                    why_safer=parsed.get("why_safer", "Vulnerable patterns were replaced with safe alternatives.")
+                    why_safer=parsed.get("why_safer", "Vulnerable patterns were replaced with safe alternatives."),
+                    summary_of_changes=parsed.get("why_safer", "Vulnerable patterns were replaced with safe alternatives.")
                 )
         except Exception as e:
             last_error = str(e)

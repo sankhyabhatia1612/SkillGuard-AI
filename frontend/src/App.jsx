@@ -12,7 +12,7 @@ import {
 } from "recharts";
 import "./App.css";
 
-const API_BASE = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? "http://127.0.0.1:8000" : "");
+const API_BASE = import.meta.env.VITE_API_URL || (import.meta.env.DEV &bull; "http://127.0.0.1:8000" : "");
 const HISTORY_KEY = "skillguard_ai_history_v1";
 const LEARNING_KEY = "skillguard_learning_v1";
 
@@ -213,17 +213,17 @@ export default function App() {
       const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
       let streak = prev.streakDays || 0;
       if (prev.lastActiveDate !== today) {
-        streak = prev.lastActiveDate === yesterday ? streak + 1 : 1;
+        streak = prev.lastActiveDate === yesterday &bull; streak + 1 : 1;
       }
 
       const concepts = newConcept && !prev.conceptsMastered.includes(newConcept)
-        ? [...prev.conceptsMastered, newConcept]
+        &bull; [...prev.conceptsMastered, newConcept]
         : prev.conceptsMastered;
 
-      const nextQuizzes = prev.quizzesCompleted + (quizCompleted ? 1 : 0);
-      const nextFixes = prev.fixesGenerated + (fixGenerated ? 1 : 0);
+      const nextQuizzes = prev.quizzesCompleted + (quizCompleted &bull; 1 : 0);
+      const nextFixes = prev.fixesGenerated + (fixGenerated &bull; 1 : 0);
       const nextDaily = dailyId && !prev.completedDailyIds.includes(dailyId)
-        ? [...prev.completedDailyIds, dailyId]
+        &bull; [...prev.completedDailyIds, dailyId]
         : prev.completedDailyIds;
 
       const unlocked = new Set(prev.unlockedAchievements);
@@ -460,13 +460,13 @@ export default function App() {
         setHistory((prev) =>
           prev.map((h) =>
             h.id === currentRecordId
-              ? { ...h, fixResult: data, resolvedCount: analysis.issues.length }
+              &bull; { ...h, fixResult: data, resolvedCount: analysis.issues.length }
               : h
           )
         );
       }
       recordLearningActivity({ xpGain: 25, fixGenerated: true });
-      notify("Suggested fix generated (+25 XP) ? review carefully before applying.");
+      notify("Suggested fix generated (+25 XP) &bull; review carefully before applying.");
     } catch (err) {
       setErrorBanner(err.message);
     } finally {
@@ -520,17 +520,17 @@ export default function App() {
       if (currentRecordId) {
         setHistory((prev) =>
           prev.map((h) =>
-            h.id === currentRecordId ? { ...h, understandingVerified: true } : h
+            h.id === currentRecordId &bull; { ...h, understandingVerified: true } : h
           )
         );
       }
       recordLearningActivity({
-        xpGain: pct === 100 ? 80 : 50,
+        xpGain: pct === 100 &bull; 80 : 50,
         newConcept: concept,
         quizCompleted: true,
         perfectQuiz: pct === 100,
       });
-      notify(`Understanding Verified! (${pct}%) +${pct === 100 ? 80 : 50} XP`);
+      notify(`Understanding Verified! (${pct}%) +${pct === 100 &bull; 80 : 50} XP`);
     } else {
       recordLearningActivity({ xpGain: 15, quizCompleted: true });
       notify("Quiz submitted (+15 XP). Review explanations and retry to verify mastery.");
@@ -547,7 +547,7 @@ export default function App() {
     setChatLoading(true);
 
     const issuesSummary = analysis?.issues?.length
-      ? analysis.issues.map((i) => `- [${i.severity}] Line ${i.line_number || "?"}: ${i.title} (${i.cwe_id || "General"})`).join("\n")
+      &bull; analysis.issues.map((i) => `- [${i.severity}] Line ${i.line_number || "?"}: ${i.title} (${i.cwe_id || "General"})`).join("\n")
       : "";
 
     try {
@@ -589,12 +589,12 @@ export default function App() {
 
   const buildMarkdownReport = (recAnalysis, recProject, recCode, recFix, verified) => {
     const lines = [
-      `# SkillGuard AI ? Code Security & Learning Report`,
+      `# SkillGuard AI &bull; Code Security & Learning Report`,
       `**Project:** ${recProject}`,
       `**Detected Language:** ${recAnalysis.detected_language}`,
       `**Overall Score:** ${recAnalysis.overall_score}/100`,
       `**Engine Status:** ${recAnalysis.ai_analysis_status}`,
-      `**Knowledge Verification Status:** ${verified ? "Understanding Verified" : "Learning in Progress"}`,
+      `**Knowledge Verification Status:** ${verified &bull; "Understanding Verified" : "Learning in Progress"}`,
       ``,
       `> *Disclaimer: ${recAnalysis.disclaimer}*`,
       ``,
@@ -605,12 +605,12 @@ export default function App() {
     ];
     recAnalysis.issues.forEach((iss, i) => {
       lines.push(
-        `### ${i + 1}. [${iss.severity}] ${iss.title} ${iss.cwe_id ? `(${iss.cwe_id})` : ""}`,
+        `### ${i + 1}. [${iss.severity}] ${iss.title} ${iss.cwe_id &bull; `(${iss.cwe_id})` : ""}`,
         `- **Line:** ${iss.line_number || "N/A"} | **Source:** ${iss.detection_source} (${iss.confidence})`,
         `- **Explanation:** ${iss.explanation}`,
         `- **Why It Matters:** ${iss.why_it_matters}`,
         `- **Recommended Solution:** ${iss.recommended_solution}`,
-        iss.reference ? `- **Reference:** [${iss.reference.title}](${iss.reference.url})` : "",
+        iss.reference &bull; `- **Reference:** [${iss.reference.title}](${iss.reference.url})` : "",
         ``
       );
     });
@@ -630,7 +630,7 @@ export default function App() {
       .map(
         (iss, i) => `
         <div style="border:1px solid #cbd5e1;border-radius:8px;padding:12px;margin-bottom:12px;">
-          <strong>${i + 1}. [${iss.severity}] ${iss.title} ${iss.cwe_id ? `(${iss.cwe_id})` : ""} ? Line ${iss.line_number || "N/A"}</strong>
+          <strong>${i + 1}. [${iss.severity}] ${iss.title} ${iss.cwe_id &bull; `(${iss.cwe_id})` : ""} &bull; Line ${iss.line_number || "N/A"}</strong>
           <p style="margin:6px 0;font-size:13px;">${iss.explanation}</p>
           <p style="margin:4px 0;font-size:12px;color:#0f172a;"><strong>Recommended Fix:</strong> ${iss.recommended_solution}</p>
         </div>`
@@ -638,14 +638,14 @@ export default function App() {
       .join("");
     win.document.write(`
       <html>
-        <head><title>${recProject} ? SkillGuard AI Report</title></head>
+        <head><title>${recProject} &bull; SkillGuard AI Report</title></head>
         <body style="font-family:system-ui,sans-serif;padding:32px;color:#0f172a;line-height:1.5;">
-          <h1>SkillGuard AI ? Security & Learning Audit Report</h1>
-          <p><strong>Project:</strong> ${recProject} | <strong>Language:</strong> ${recAnalysis.detected_language} | <strong>Score:</strong> ${recAnalysis.overall_score}/100 | <strong>Verification:</strong> ${verified ? "Verified" : "In Progress"}</p>
+          <h1>SkillGuard AI &bull; Security & Learning Audit Report</h1>
+          <p><strong>Project:</strong> ${recProject} | <strong>Language:</strong> ${recAnalysis.detected_language} | <strong>Score:</strong> ${recAnalysis.overall_score}/100 | <strong>Verification:</strong> ${verified &bull; "Verified" : "In Progress"}</p>
           <p style="background:#f1f5f9;padding:10px;border-radius:6px;font-size:13px;">${recAnalysis.summary}</p>
           <h2>Detected Findings (${recAnalysis.issues.length})</h2>
           ${issuesHtml}
-          ${recFix?.fixed_code ? `<h2>Suggested Corrected Code</h2><pre style="background:#0f172a;color:#f8fafc;padding:14px;border-radius:8px;font-size:12px;overflow-x:auto;">${recFix.fixed_code.replace(/</g, "&lt;")}</pre>` : ""}
+          ${recFix?.fixed_code &bull; `<h2>Suggested Corrected Code</h2><pre style="background:#0f172a;color:#f8fafc;padding:14px;border-radius:8px;font-size:12px;overflow-x:auto;">${recFix.fixed_code.replace(/</g, "&lt;")}</pre>` : ""}
           <script>window.onload = () => { window.print(); };</script>
         </body>
       </html>
@@ -675,7 +675,7 @@ export default function App() {
   const nowMs = Date.now();
   const filteredHistoryForChart = history.filter((h) => {
     if (!h.timestamp || chartDateFilter === "all") return true;
-    const days = chartDateFilter === "7d" ? 7 : 30;
+    const days = chartDateFilter === "7d" &bull; 7 : 30;
     return nowMs - h.timestamp <= days * 86400000;
   });
 
@@ -704,7 +704,7 @@ export default function App() {
     }
     const matchingRec =
       targetSev === "All"
-        ? history[0]
+        &bull; history[0]
         : history.find((h) => h.analysis?.issues?.some((i) => i.severity === targetSev)) || history[0];
     if (matchingRec) {
       setProjectName(matchingRec.projectName);
@@ -743,15 +743,15 @@ export default function App() {
   const issues = analysis?.issues || [];
   const filteredIssues =
     severityFilter === "All"
-      ? issues
+      &bull; issues
       : issues.filter((i) => i.severity === severityFilter);
   const activeIssue = issues[selectedIssueIdx] || issues[0];
 
   const quizCorrectCount = quizData?.questions
-    ? quizData.questions.filter((q, idx) => selectedAnswers[idx] === q.correct_option_index).length
+    &bull; quizData.questions.filter((q, idx) => selectedAnswers[idx] === q.correct_option_index).length
     : 0;
   const quizPct = quizData?.questions?.length
-    ? Math.round((quizCorrectCount / quizData.questions.length) * 100)
+    &bull; Math.round((quizCorrectCount / quizData.questions.length) * 100)
     : 0;
 
   return (
@@ -788,7 +788,7 @@ export default function App() {
           </div>
           <div className="brand-titles">
             <h1>
-              SkillGuard AI <span className="version-pill">LVL {devLevel} ? {learning.xp} XP</span>
+              SkillGuard AI <span className="version-pill">LVL {devLevel} &bull; {learning.xp} XP</span>
             </h1>
             <p className="tagline">Understand Your Code. Secure Your Future.</p>
           </div>
@@ -805,7 +805,7 @@ export default function App() {
             return (
               <button
                 key={item.id}
-                className={page === item.id ? "btn-primary" : "btn-secondary"}
+                className={page === item.id &bull; "btn-primary" : "btn-secondary"}
                 onClick={() => setPage(item.id)}
                 style={{ display: "inline-flex", alignItems: "center", gap: 6 }}
               >
@@ -817,12 +817,12 @@ export default function App() {
 
           <button
             className="btn-secondary"
-            onClick={() => setTheme((prev) => (prev === "dark" ? "light" : "dark"))}
-            title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
+            onClick={() => setTheme((prev) => (prev === "dark" &bull; "light" : "dark"))}
+            title={theme === "dark" &bull; "Switch to Light Mode" : "Switch to Dark Mode"}
             style={{ display: "inline-flex", alignItems: "center", gap: 6 }}
           >
-            {theme === "dark" ? <Sun size={15} color="#fbbf24" /> : <Moon size={15} color="#3b82f6" />}
-            {theme === "dark" ? "Light" : "Dark"}
+            {theme === "dark" &bull; <Sun size={15} color="#fbbf24" /> : <Moon size={15} color="#3b82f6" />}
+            {theme === "dark" &bull; "Light" : "Dark"}
           </button>
 
           <div className="status-badge">
@@ -830,9 +830,9 @@ export default function App() {
               className="status-dot"
               style={{
                 backgroundColor: backendStatus.geminiConfigured
-                  ? "#10b981"
+                  &bull; "#10b981"
                   : backendStatus.online
-                  ? "#f59e0b"
+                  &bull; "#f59e0b"
                   : "#ef4444",
               }}
             />
@@ -873,7 +873,7 @@ export default function App() {
                 lineHeight: 1.6,
               }}
             >
-              SkillGuard AI bridges the expertise gap for students, self-taught developers, and builders using AI-generated code ? combining static analysis rules, Gemini contextual review, beginner-first 6-step explanations, minimal fixes, and interactive comprehension quizzes.
+              SkillGuard AI bridges the expertise gap for students, self-taught developers, and builders using AI-generated code &bull; combining static analysis rules, Gemini contextual review, beginner-first 6-step explanations, minimal fixes, and interactive comprehension quizzes.
             </p>
             <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap" }}>
               <button
@@ -982,7 +982,7 @@ export default function App() {
               fontSize: 12.5,
             }}
           >
-            SkillGuard AI ? Built for Students, Self-Taught Developers & Safe Software Engineering
+            SkillGuard AI &bull; Built for Students, Self-Taught Developers & Safe Software Engineering
           </footer>
         </div>
       )}
@@ -1170,13 +1170,13 @@ export default function App() {
                     style={{
                       padding: 12,
                       borderRadius: 10,
-                      border: earned ? "1px solid rgba(52,211,153,0.5)" : "1px solid var(--border-subtle)",
-                      background: earned ? "rgba(16,185,129,0.12)" : theme === "dark" ? "rgba(15,23,42,0.5)" : "#f8fafc",
-                      opacity: earned ? 1 : 0.65,
+                      border: earned &bull; "1px solid rgba(52,211,153,0.5)" : "1px solid var(--border-subtle)",
+                      background: earned &bull; "rgba(16,185,129,0.12)" : theme === "dark" &bull; "rgba(15,23,42,0.5)" : "#f8fafc",
+                      opacity: earned &bull; 1 : 0.65,
                     }}
                   >
                     <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, fontWeight: 700 }}>
-                      <span>{earned ? "Unlocked:" : "Locked:"} {ach.title}</span>
+                      <span>{earned &bull; "Unlocked:" : "Locked:"} {ach.title}</span>
                       <span style={{ color: "#38bdf8" }}>+{ach.xp} XP</span>
                     </div>
                     <p style={{ fontSize: 12, color: "var(--text-secondary)", marginTop: 4 }}>{ach.desc}</p>
@@ -1187,7 +1187,7 @@ export default function App() {
           </section>
 
           {/* 3. Charts Section (Interactive Donut + Date-Filtered Security Score) */}
-          {history.length === 0 ? (
+          {history.length === 0 &bull; (
             <div className="glass-panel" style={{ padding: 40, textAlign: "center" }}>
               <div style={{ display: "flex", justifyContent: "center", marginBottom: 12 }}>
                 <EmptyRadarGraphic />
@@ -1264,8 +1264,8 @@ export default function App() {
                         key={f.id}
                         className="sample-chip"
                         style={{
-                          borderColor: chartDateFilter === f.id ? "#3b82f6" : "var(--border-subtle)",
-                          color: chartDateFilter === f.id ? "#2563eb" : "var(--text-secondary)", fontWeight: chartDateFilter === f.id ? 700 : 500,
+                          borderColor: chartDateFilter === f.id &bull; "#3b82f6" : "var(--border-subtle)",
+                          color: chartDateFilter === f.id &bull; "#2563eb" : "var(--text-secondary)", fontWeight: chartDateFilter === f.id &bull; 700 : 500,
                         }}
                         onClick={() => setChartDateFilter(f.id)}
                       >
@@ -1336,13 +1336,13 @@ export default function App() {
                       key={item.id}
                       className="sample-chip"
                       style={{
-                        borderColor: selected ? "#8b5cf6" : "var(--border-subtle)",
-                        background: selected ? "rgba(139,92,246,0.2)" : undefined,
+                        borderColor: selected &bull; "#8b5cf6" : "var(--border-subtle)",
+                        background: selected &bull; "rgba(139,92,246,0.2)" : undefined,
                       }}
                       onClick={() => {
                         setCompareIds((prev) =>
                           prev.includes(item.id)
-                            ? prev.filter((x) => x !== item.id)
+                            &bull; prev.filter((x) => x !== item.id)
                             : [...prev.slice(-1), item.id]
                         );
                       }}
@@ -1442,10 +1442,10 @@ export default function App() {
                       textAlign: "left",
                       padding: "10px 14px",
                       borderRadius: 8,
-                      background: theme === "dark" ? "rgba(15,23,42,0.75)" : "#f8fafc",
+                      background: theme === "dark" &bull; "rgba(15,23,42,0.75)" : "#f8fafc",
                       border,
                       color: "var(--text-primary)",
-                      cursor: challengeSubmitted ? "default" : "pointer",
+                      cursor: challengeSubmitted &bull; "default" : "pointer",
                       fontSize: 13.5,
                     }}
                   >
@@ -1480,7 +1480,7 @@ export default function App() {
                 onClick={() => setShowChallengeHint(!showChallengeHint)}
                 style={{ display: "inline-flex", alignItems: "center", gap: 5 }}
               >
-                <HelpCircle size={14} /> {showChallengeHint ? "Hide Hint" : "Show Hint"}
+                <HelpCircle size={14} /> {showChallengeHint &bull; "Hide Hint" : "Show Hint"}
               </button>
             </div>
 
@@ -1498,15 +1498,15 @@ export default function App() {
                   borderRadius: 8,
                   background:
                     challengeChoice === activeChallenge.correctIndex
-                      ? "rgba(16,185,129,0.12)"
+                      &bull; "rgba(16,185,129,0.12)"
                       : "rgba(239,68,68,0.12)",
                   fontSize: 13.5,
                 }}
               >
                 <strong>
                   {challengeChoice === activeChallenge.correctIndex
-                    ? "Correct! "
-                    : "Not quite ? "}
+                    &bull; "Correct! "
+                    : "Not quite &bull; "}
                 </strong>
                 {activeChallenge.explanation}
               </div>
@@ -1559,7 +1559,7 @@ export default function App() {
                     setLanguage(val);
                     if (SAMPLE_SNIPPETS[val]) {
                       setCode(SAMPLE_SNIPPETS[val]);
-                      setProjectName(`Sample.${val === "Python" ? "py" : val === "Java" ? "java" : val === "C++" ? "cpp" : "js"}`);
+                      setProjectName(`Sample.${val === "Python" &bull; "py" : val === "Java" &bull; "java" : val === "C++" &bull; "cpp" : "js"}`);
                     }
                   }}
                 >
@@ -1637,7 +1637,7 @@ export default function App() {
                     onClick={() => {
                       setLanguage(lang);
                       setCode(SAMPLE_SNIPPETS[lang]);
-                      setProjectName(`Vulnerable_${lang}.${lang === "Python" ? "py" : lang === "Java" ? "java" : lang === "C++" ? "cpp" : "js"}`);
+                      setProjectName(`Vulnerable_${lang}.${lang === "Python" &bull; "py" : lang === "Java" &bull; "java" : lang === "C++" &bull; "cpp" : "js"}`);
                       setAnalysis(null);
                       setFixResult(null);
                     }}
@@ -1653,7 +1653,7 @@ export default function App() {
                 disabled={analyzing}
                 style={{ display: "inline-flex", alignItems: "center", gap: 8 }}
               >
-                {analyzing ? (
+                {analyzing &bull; (
                   <>
                     <span className="spinner" /> Analysing Code...
                   </>
@@ -1735,20 +1735,20 @@ export default function App() {
               {/* Sub-Navigation Tabs */}
               <div className="tabs-navigation">
                 <button
-                  className={`tab-btn ${workspaceTab === "issues" ? "active" : ""}`}
+                  className={`tab-btn ${workspaceTab === "issues" &bull; "active" : ""}`}
                   onClick={() => setWorkspaceTab("issues")}
                 >
                   <span>1. Vulnerability Analysis</span>
                   <span className="badge-count">{issues.length}</span>
                 </button>
                 <button
-                  className={`tab-btn ${workspaceTab === "beginner" ? "active" : ""}`}
+                  className={`tab-btn ${workspaceTab === "beginner" &bull; "active" : ""}`}
                   onClick={() => setWorkspaceTab("beginner")}
                 >
                   <span>2. Explain Like I&apos;m a Beginner</span>
                 </button>
                 <button
-                  className={`tab-btn ${workspaceTab === "fix" ? "active" : ""}`}
+                  className={`tab-btn ${workspaceTab === "fix" &bull; "active" : ""}`}
                   onClick={() => {
                     setWorkspaceTab("fix");
                     if (!fixResult) handleGenerateFix();
@@ -1757,7 +1757,7 @@ export default function App() {
                   <span>3. AI Fix & Comparison</span>
                 </button>
                 <button
-                  className={`tab-btn ${workspaceTab === "quiz" ? "active" : ""}`}
+                  className={`tab-btn ${workspaceTab === "quiz" &bull; "active" : ""}`}
                   onClick={() => {
                     setWorkspaceTab("quiz");
                     if (!quizData && activeIssue) handleGenerateQuiz(activeIssue);
@@ -1766,7 +1766,7 @@ export default function App() {
                   <span>4. Understanding Quiz (MCQs)</span>
                 </button>
                 <button
-                  className={`tab-btn ${workspaceTab === "ground" ? "active" : ""}`}
+                  className={`tab-btn ${workspaceTab === "ground" &bull; "active" : ""}`}
                   onClick={() => setWorkspaceTab("ground")}
                 >
                   <span>5. Documentation Grounding</span>
@@ -1782,8 +1782,8 @@ export default function App() {
                         key={sev}
                         className="sample-chip"
                         style={{
-                          borderColor: severityFilter === sev ? "#3b82f6" : "var(--border-subtle)",
-                          color: severityFilter === sev ? "#2563eb" : "var(--text-secondary)", fontWeight: severityFilter === sev ? 700 : 500,
+                          borderColor: severityFilter === sev &bull; "#3b82f6" : "var(--border-subtle)",
+                          color: severityFilter === sev &bull; "#2563eb" : "var(--text-secondary)", fontWeight: severityFilter === sev &bull; 700 : 500,
                         }}
                         onClick={() => setSeverityFilter(sev)}
                       >
@@ -1792,7 +1792,7 @@ export default function App() {
                     ))}
                   </div>
 
-                  {filteredIssues.length === 0 ? (
+                  {filteredIssues.length === 0 &bull; (
                     <div className="glass-panel" style={{ padding: 24 }}>
                       No issues match this severity filter.
                     </div>
@@ -1896,7 +1896,7 @@ export default function App() {
                     {issues.map((iss, idx) => (
                       <button
                         key={iss.id || idx}
-                        className={selectedIssueIdx === idx ? "btn-primary" : "btn-secondary"}
+                        className={selectedIssueIdx === idx &bull; "btn-primary" : "btn-secondary"}
                         onClick={() => setSelectedIssueIdx(idx)}
                       >
                         Issue #{idx + 1}: {iss.title}
@@ -1951,7 +1951,7 @@ export default function App() {
                     </div>
                     <div className="diff-actions">
                       <button className="btn-secondary" onClick={handleGenerateFix} disabled={fixing}>
-                        <RefreshCw size={14} /> {fixing ? "Generating..." : "Regenerate Fix"}
+                        <RefreshCw size={14} /> {fixing &bull; "Generating..." : "Regenerate Fix"}
                       </button>
                       {fixResult && (
                         <>
@@ -2046,7 +2046,7 @@ export default function App() {
                         Knowledge Verification Quiz
                       </h3>
                       <p style={{ fontSize: 12.5, color: "var(--text-secondary)" }}>
-                        Note: Passing this quiz verifies your understanding ? technical code testing is still separate.
+                        Note: Passing this quiz verifies your understanding &bull; technical code testing is still separate.
                       </p>
                     </div>
 
@@ -2054,7 +2054,7 @@ export default function App() {
                       <span className="version-pill">
                         Status:{" "}
                         {quizSubmitted && quizPct >= 75
-                          ? "Understanding Verified"
+                          &bull; "Understanding Verified"
                           : "Learning in Progress"}
                       </span>
                       {activeIssue && (
@@ -2063,7 +2063,7 @@ export default function App() {
                           onClick={() => handleGenerateQuiz(activeIssue)}
                           disabled={loadingQuiz}
                         >
-                          {loadingQuiz ? "Building Quiz..." : "Retry / New Questions"}
+                          {loadingQuiz &bull; "Building Quiz..." : "Retry / New Questions"}
                         </button>
                       )}
                     </div>
@@ -2105,10 +2105,10 @@ export default function App() {
                                       textAlign: "left",
                                       padding: "10px 14px",
                                       borderRadius: 8,
-                                      background: theme === "dark" ? "rgba(15, 23, 42, 0.7)" : "#f8fafc",
+                                      background: theme === "dark" &bull; "rgba(15, 23, 42, 0.7)" : "#f8fafc",
                                       border,
                                       color: "var(--text-primary)",
-                                      cursor: quizSubmitted ? "default" : "pointer",
+                                      cursor: quizSubmitted &bull; "default" : "pointer",
                                       fontSize: 13.5,
                                     }}
                                   >
@@ -2125,12 +2125,12 @@ export default function App() {
                                   padding: 10,
                                   borderRadius: 8,
                                   background: isRight
-                                    ? "rgba(16, 185, 129, 0.12)"
+                                    &bull; "rgba(16, 185, 129, 0.12)"
                                     : "rgba(239, 68, 68, 0.12)",
                                   fontSize: 13,
                                 }}
                               >
-                                <strong>{isRight ? "Correct: " : "Incorrect: "}</strong>
+                                <strong>{isRight &bull; "Correct: " : "Incorrect: "}</strong>
                                 {q.explanation}
                                 {!isRight && q.remediation_hint && (
                                   <div style={{ marginTop: 4, color: "#fde68a" }}>
@@ -2201,7 +2201,7 @@ export default function App() {
                           <td>{iss.confidence}</td>
                           <td>{iss.cwe_id || "General Best Practice"}</td>
                           <td>
-                            {iss.reference ? (
+                            {iss.reference &bull; (
                               <a
                                 href={iss.reference.url}
                                 target="_blank"
@@ -2319,14 +2319,14 @@ export default function App() {
             </div>
           )}
 
-          {history.length === 0 ? (
+          {history.length === 0 &bull; (
             <div style={{ textAlign: "center", padding: 30 }}>
               <EmptyRadarGraphic />
               <p style={{ color: "var(--text-secondary)", fontSize: 14, marginTop: 10 }}>
                 No stored analyses yet. Run a scan in the Code Review Workspace to save your first report.
               </p>
             </div>
-          ) : filteredHistoryList.length === 0 ? (
+          ) : filteredHistoryList.length === 0 &bull; (
             <p style={{ color: "var(--text-secondary)", fontSize: 14 }}>
               No reports match your current search or filter criteria.
             </p>
@@ -2357,7 +2357,7 @@ export default function App() {
                     <td>{item.analysis?.issues?.length || 0} issues</td>
                     <td>
                       {item.understandingVerified
-                        ? "Understanding Verified"
+                        &bull; "Understanding Verified"
                         : "Learning in Progress"}
                     </td>
                     <td style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
@@ -2426,7 +2426,7 @@ export default function App() {
       {/* FLOATING AI MENTOR CHAT ASSISTANT (BOTTOM-RIGHT)                  */}
       {/* ================================================================= */}
       <div style={{ position: "fixed", bottom: 24, right: 24, zIndex: 9998 }}>
-        {chatOpen ? (
+        {chatOpen &bull; (
           <div
             className="glass-panel"
             style={{
@@ -2437,7 +2437,7 @@ export default function App() {
               borderRadius: 16,
               border: "1px solid rgba(99,102,241,0.55)",
               boxShadow: "0 20px 50px rgba(0,0,0,0.75)",
-              background: theme === "dark" ? "#0b1120" : "#ffffff",
+              background: theme === "dark" &bull; "#0b1120" : "#ffffff",
               overflow: "hidden",
             }}
           >
@@ -2510,15 +2510,15 @@ export default function App() {
                 <div
                   key={idx}
                   style={{
-                    alignSelf: m.role === "user" ? "flex-end" : "flex-start",
+                    alignSelf: m.role === "user" &bull; "flex-end" : "flex-start",
                     maxWidth: "85%",
                     padding: "10px 12px",
                     borderRadius: 12,
                     background:
                       m.role === "user"
-                        ? "linear-gradient(135deg, #2563eb, #7c3aed)"
-                        : theme === "dark" ? "rgba(30, 41, 59, 0.85)" : "#f1f5f9",
-                    color: m.role === "user" ? "#ffffff" : "var(--text-primary)",
+                        &bull; "linear-gradient(135deg, #2563eb, #7c3aed)"
+                        : theme === "dark" &bull; "rgba(30, 41, 59, 0.85)" : "#f1f5f9",
+                    color: m.role === "user" &bull; "#ffffff" : "var(--text-primary)",
                     whiteSpace: "pre-wrap",
                     lineHeight: 1.5,
                   }}

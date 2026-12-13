@@ -788,7 +788,7 @@ export default function App() {
           </div>
           <div className="brand-titles">
             <h1>
-              SkillGuard AI <span className="version-pill">LVL {devLevel} ? {learning.xp} XP</span>
+              SkillGuard AI <span className="version-pill">LVL {devLevel} • {learning.xp} XP</span>
             </h1>
             <p className="tagline">Understand Your Code. Secure Your Future.</p>
           </div>
@@ -982,7 +982,7 @@ export default function App() {
               fontSize: 12.5,
             }}
           >
-            SkillGuard AI ? Built for Students, Self-Taught Developers & Safe Software Engineering
+            SkillGuard AI • Built for Students, Self-Taught Developers & Safe Software Engineering
           </footer>
         </div>
       )}
